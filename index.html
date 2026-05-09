@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EliteAgencyPartner — LinkedIn Inbound That Books Meetings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --dark: #0d0d0d;
+    --card: #111111;
+    --border: rgba(255,255,255,0.07);
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dim: rgba(201,168,76,0.15);
+    --white: #F5F0E8;
+    --muted: rgba(245,240,232,0.45);
+    --accent: #1A4FBF;
+    --accent-bright: #2563EB;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  /* PROGRESS BAR */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    width: 0%;
+    z-index: 9999;
+    transition: width 0.1s;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 900;
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(8,8,8,0.75);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-links a {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--black) !important;
+    padding: 10px 22px;
+    border-radius: 2px;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 140px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(26,79,191,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 30% at 20% 60%, rgba(201,168,76,0.04) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridDrift 20s linear infinite;
+  }
+  @keyframes gridDrift {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(60px, 60px); }
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 8px 18px;
+    border-radius: 100px;
+    margin-bottom: 36px;
+    position: relative;
+    animation: fadeUp 0.8s 0.1s both;
+    background: rgba(201,168,76,0.05);
+  }
+  .eyebrow-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    max-width: 900px;
+    position: relative;
+    animation: fadeUp 0.8s 0.2s both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .typewriter-wrap {
+    display: block;
+    min-height: 1.2em;
+  }
+  #typewriter {
+    color: var(--gold);
+    font-style: italic;
+    border-right: 3px solid var(--gold);
+    animation: blink 0.8s step-end infinite;
+  }
+  @keyframes blink { 50% { border-color: transparent; } }
+  .hero-sub {
+    margin-top: 28px;
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.7;
+    font-weight: 300;
+    position: relative;
+    animation: fadeUp 0.8s 0.35s both;
+  }
+  .hero-sub strong { color: var(--white); font-weight: 500; }
+  .hero-actions {
+    margin-top: 44px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    position: relative;
+    animation: fadeUp 0.8s 0.45s both;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 18px 36px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.25);
+  }
+  .btn-ghost {
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .btn-ghost:hover { opacity: 1; }
+  .btn-ghost svg { transition: transform 0.2s; }
+  .btn-ghost:hover svg { transform: translateX(3px); }
+
+  .hero-stats {
+    margin-top: 72px;
+    display: flex;
+    gap: 60px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    animation: fadeUp 0.8s 0.6s both;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    width: 100%;
+    max-width: 700px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 40px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-sub {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* PROBLEM */
+  .problem-section {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .problem-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .problem-left { }
+  .problem-framework {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 16px;
+  }
+  .fw-step {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    opacity: 0.35;
+    transition: opacity 0.3s;
+  }
+  .fw-step.active { opacity: 1; }
+  .fw-step:last-child { border-bottom: none; }
+  .fw-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold);
+    width: 48px;
+    flex-shrink: 0;
+    opacity: 0.4;
+  }
+  .fw-step.active .fw-num { opacity: 1; }
+  .fw-text h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .fw-text p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .fw-arrow {
+    position: absolute;
+    right: 0;
+    color: var(--gold);
+    font-size: 18px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .fw-step.active .fw-arrow { opacity: 1; }
+  .problem-right { }
+  .problem-callout {
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-left: 3px solid var(--gold);
+    padding: 32px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+  }
+  .problem-callout p {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--white);
+  }
+  .problem-callout p strong { color: var(--gold); font-style: normal; }
+  .mistake-list { display: flex; flex-direction: column; gap: 16px; }
+  .mistake-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    padding: 18px 20px;
+    border-radius: 4px;
+  }
+  .mistake-icon {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: rgba(239,68,68,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: #EF4444;
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .mistake-item p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .mistake-item p strong { color: var(--white); }
+
+  /* WHAT YOU GET */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 60px; }
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 32px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.25s;
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 44px; height: 44px;
+    border-radius: 8px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    font-size: 20px;
+  }
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+  }
+  .service-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* PRICING */
+  .pricing-section { background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 60px; }
+  .pricing-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 44px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .pricing-card.featured {
+    border-color: rgba(201,168,76,0.4);
+    background: linear-gradient(135deg, rgba(201,168,76,0.04) 0%, var(--card) 60%);
+  }
+  .pricing-card.featured::before {
+    content: 'MOST POPULAR';
+    position: absolute;
+    top: 18px; right: -34px;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    padding: 6px 48px;
+    transform: rotate(45deg);
+    transform-origin: center;
+    width: 160px;
+    text-align: center;
+  }
+  .pkg-eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .pricing-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .pricing-card .pkg-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+  .price-display { display: flex; align-items: baseline; gap: 4px; margin-bottom: 8px; }
+  .price-currency {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+  }
+  .price-period {
+    font-size: 13px;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+  .price-quarterly {
+    font-size: 13px;
+    color: var(--gold);
+    margin-bottom: 32px;
+    font-weight: 500;
+  }
+  .pkg-divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+  .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px; }
+  .pkg-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .pkg-features li .check {
+    color: var(--gold);
+    font-size: 14px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .pkg-features li strong { color: var(--white); }
+  .pkg-result {
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--gold);
+    margin-bottom: 28px;
+    font-weight: 500;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn-pkg {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 16px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-pkg-ghost {
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    background: transparent;
+  }
+  .btn-pkg-ghost:hover { background: var(--gold-dim); }
+  .btn-pkg-solid {
+    background: var(--gold);
+    color: var(--black);
+  }
+  .btn-pkg-solid:hover { background: var(--gold-light); }
+
+  /* PROCESS */
+  .process-steps { display: flex; flex-direction: column; gap: 0; margin-top: 60px; }
+  .process-step {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 36px;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .process-step.visible { opacity: 1; transform: translateY(0); }
+  .process-step:last-child { border-bottom: none; }
+  .step-num-wrap { position: relative; }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    position: relative;
+  }
+  .step-content h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    margin-top: 8px;
+  }
+  .step-content p { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 580px; }
+  .step-tag {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 10px;
+  }
+
+  /* GUARANTEE */
+  .guarantee-section { background: var(--dark); border-top: 1px solid var(--border); }
+  .guarantee-inner {
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 6px;
+    padding: 64px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(201,168,76,0.04) 0%, transparent 60%);
+  }
+  .guarantee-icon {
+    font-size: 56px;
+    margin-bottom: 24px;
+    display: block;
+  }
+  .guarantee-inner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .guarantee-inner p { font-size: 17px; color: var(--muted); max-width: 580px; margin: 0 auto; line-height: 1.7; }
+
+  /* BEFORE/AFTER */
+  .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 60px; }
+  .ba-card {
+    padding: 40px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .ba-card.before { background: rgba(239,68,68,0.03); border-color: rgba(239,68,68,0.1); }
+  .ba-card.after { background: var(--gold-dim); border-color: rgba(201,168,76,0.25); }
+  .ba-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ba-card.before .ba-label { color: #EF4444; }
+  .ba-card.after .ba-label { color: var(--gold); }
+  .ba-items { display: flex; flex-direction: column; gap: 14px; }
+  .ba-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: var(--muted); line-height: 1.4; }
+  .ba-item .icon { flex-shrink: 0; margin-top: 2px; }
+  .ba-card.after .ba-item { color: var(--white); }
+
+  /* FAQ */
+  .faq-list { display: flex; flex-direction: column; gap: 0; margin-top: 60px; max-width: 760px; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q {
+    padding: 24px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--gold); }
+  .faq-icon { color: var(--gold); font-size: 20px; transition: transform 0.3s; flex-shrink: 0; margin-left: 16px; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+  }
+  .faq-item.open .faq-a { max-height: 300px; }
+  .faq-a-inner { padding-bottom: 24px; font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* FINAL CTA */
+  .cta-section {
+    text-align: center;
+    padding: 120px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 60% at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.15;
+    position: relative;
+  }
+  .cta-section p { font-size: 17px; color: var(--muted); max-width: 480px; margin: 0 auto 40px; line-height: 1.7; position: relative; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .footer-logo span { color: var(--gold); }
+  footer p { font-size: 12px; color: var(--muted); }
+
+  /* CASE STUDIES */
+  .cs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 60px; }
+  .cs-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    transition: border-color 0.3s, transform 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .cs-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .cs-card:hover { border-color: rgba(201,168,76,0.35); transform: translateY(-4px); }
+  .cs-header { display: flex; align-items: center; gap: 16px; }
+  .cs-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .cs-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .cs-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .cs-badge {
+    margin-left: auto;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 5px 12px;
+    border-radius: 100px;
+    flex-shrink: 0;
+  }
+  .cs-badge-fast {
+    background: rgba(34,197,94,0.08);
+    border-color: rgba(34,197,94,0.25);
+    color: #4ADE80;
+  }
+  .cs-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .cs-metric {
+    background: var(--black);
+    padding: 16px 12px;
+    text-align: center;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .cs-metric-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .cs-metric-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .cs-summary { font-size: 14px; color: var(--muted); line-height: 1.75; flex: 1; }
+  .cs-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding-bottom: 2px;
+    width: fit-content;
+    transition: border-color 0.2s, gap 0.2s;
+  }
+  .cs-link:hover { border-color: var(--gold); gap: 10px; }
+
+  @media (max-width: 900px) {
+    .cs-grid { grid-template-columns: 1fr; }
+  }
+
+  /* CASE STUDIES */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* STICKY BAR */
+  .sticky-bar {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--white);
+    color: var(--black);
+    padding: 14px 28px;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    z-index: 888;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+  }
+  .sticky-bar.show { transform: translateX(-50%) translateY(0); }
+  .sticky-bar span {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .sticky-bar a {
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 22px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .sticky-bar a:hover { background: var(--gold-light); }
+
+  /* ── HAMBURGER BUTTON ── */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+    z-index: 1100;
+  }
+  .nav-hamburger span {
+    display: block;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s, width 0.3s;
+    transform-origin: center;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ── MOBILE DRAWER ── */
+  .mobile-drawer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 950;
+    pointer-events: none;
+  }
+  .mobile-drawer.open { pointer-events: all; }
+  .drawer-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .mobile-drawer.open .drawer-backdrop { opacity: 1; }
+  .drawer-panel {
+    position: absolute;
+    top: 0; right: 0;
+    width: min(320px, 85vw);
+    height: 100%;
+    background: #0f0f0f;
+    border-left: 1px solid var(--border);
+    padding: 80px 32px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  .mobile-drawer.open .drawer-panel { transform: translateX(0); }
+  .drawer-panel a {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+  }
+  .drawer-panel a:hover { color: var(--white); }
+  .drawer-panel .drawer-cta {
+    margin-top: 20px;
+    background: var(--gold);
+    color: var(--black) !important;
+    text-align: center;
+    padding: 16px !important;
+    border-radius: 2px;
+    border: none !important;
+    font-weight: 800 !important;
+  }
+
+  /* ── TABLET (≤ 900px) ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .mobile-drawer { display: block; }
+
+    section { padding: 64px 20px; }
+
+    /* Hero */
+    .hero { padding: 120px 20px 64px; min-height: auto; }
+    .hero h1 { font-size: clamp(36px, 10vw, 56px); }
+    .hero-sub { font-size: 16px; }
+    .hero-actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 360px; }
+    .btn-primary { text-align: center; padding: 16px 24px; }
+    .btn-ghost { justify-content: center; }
+    .hero-stats { gap: 24px; margin-top: 48px; padding-top: 32px; }
+    .stat-num { font-size: 32px; }
+
+    /* Problem */
+    .problem-inner { grid-template-columns: 1fr; gap: 40px; }
+
+    /* Services */
+    .services-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .service-card { padding: 24px; }
+
+    /* Pricing */
+    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-card { padding: 32px 28px; }
+    .pricing-card.featured::before { font-size: 8px; right: -32px; top: 16px; }
+    .price-amount { font-size: 44px; }
+
+    /* Before/After */
+    .ba-grid { grid-template-columns: 1fr; }
+
+    /* Case studies */
+    .cs-grid { grid-template-columns: 1fr; }
+    .cs-card { padding: 28px; }
+
+    /* Process */
+    .process-step { grid-template-columns: 48px 1fr; gap: 16px; }
+    .step-num { font-size: 40px; }
+
+    /* Guarantee */
+    .guarantee-inner { padding: 40px 24px; }
+    .guarantee-inner h2 { font-size: 30px; }
+
+    /* CTA */
+    .cta-section { padding: 80px 20px; }
+    .cta-section h2 { font-size: clamp(28px, 7vw, 44px); }
+
+    /* Sticky bar */
+    .sticky-bar { padding: 10px 16px; gap: 10px; bottom: 16px; max-width: calc(100vw - 32px); }
+    .sticky-bar span { font-size: 12px; white-space: normal; max-width: 160px; line-height: 1.3; }
+    .sticky-bar a { padding: 10px 16px; font-size: 11px; white-space: nowrap; }
+
+    /* Footer */
+    footer { flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 32px 20px; }
+    footer > div { text-align: center !important; align-items: center !important; }
+  }
+
+  /* ── SMALL PHONES (≤ 480px) ── */
+  @media (max-width: 480px) {
+    nav { padding: 14px 16px; }
+    .nav-logo { font-size: 13px; }
+
+    section { padding: 52px 16px; }
+
+    /* Hero */
+    .hero { padding: 100px 16px 52px; }
+    .hero-eyebrow { font-size: 10px; padding: 7px 14px; margin-bottom: 24px; }
+    .hero h1 { font-size: clamp(32px, 11vw, 44px); letter-spacing: -0.01em; }
+    .hero-sub { font-size: 15px; }
+    .hero-stats { flex-direction: row; flex-wrap: wrap; justify-content: space-around; gap: 20px; }
+    .stat-num { font-size: 28px; }
+    .stat-label { font-size: 10px; }
+
+    /* Section headings */
+    .section-title { font-size: clamp(26px, 8vw, 36px); }
+
+    /* Services: single column on small screens */
+    .services-grid { grid-template-columns: 1fr; }
+
+    /* Pricing */
+    .pricing-card { padding: 24px 20px; }
+    .price-amount { font-size: 38px; }
+    .pkg-features li { font-size: 13px; }
+
+    /* Problem framework */
+    .fw-step { gap: 14px; padding: 18px 0; }
+    .fw-num { font-size: 28px; width: 36px; }
+
+    /* Process */
+    .process-step { grid-template-columns: 1fr; gap: 8px; padding: 28px 0; }
+    .step-num { font-size: 32px; }
+
+    /* Before/After cards */
+    .ba-card { padding: 24px 20px; }
+
+    /* Case study cards */
+    .cs-card { padding: 22px 18px; }
+    .cs-metrics { grid-template-columns: repeat(3, 1fr); }
+    .cs-metric-num { font-size: 20px; }
+    .cs-header { gap: 10px; }
+    .cs-badge { display: none; }
+
+    /* Guarantee */
+    .guarantee-inner { padding: 32px 16px; }
+    .guarantee-icon { font-size: 40px; }
+    .guarantee-inner h2 { font-size: 24px; }
+
+    /* Sticky bar — just show button */
+    .sticky-bar span { display: none; }
+    .sticky-bar { padding: 10px 16px; border-radius: 100px; }
+    .sticky-bar a { padding: 12px 24px; font-size: 12px; }
+
+    /* CTA */
+    .btn-primary { font-size: 12px; padding: 16px 20px; }
+
+    /* FAQ */
+    .faq-q { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Elite<span>Agency</span>Partner</a>
+  <div class="nav-links">
+    <a href="#how-it-works">How It Works</a>
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://cal.com/jeddtalbot/strategy-call-with-jedd-website" class="nav-cta">Book a Call</a>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="drawer-panel">
+    <a href="#how-it-works" class="drawer-link">How It Works</a>
+    <a href="#services" class="drawer-link">Services</a>
+    <a href="#pricing" class="drawer-link">Pricing</a>
+    <a href="#case-studies" class="drawer-link">Case Studies</a>
+    <a href="#faq" class="drawer-link">FAQ</a>
+    <a href="https://cal.com/jeddtalbot/strategy-call-with-jedd-website" class="drawer-cta">Book a Strategy Call →</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-eyebrow">
+    <span class="eyebrow-dot"></span>
+    B2B LinkedIn Content Agency
+  </div>
+  <h1>
+    Turn Your LinkedIn Into A
+    <span class="typewriter-wrap"><span id="typewriter"></span></span>
+  </h1>
+  <p class="hero-sub">
+    We build done-for-you LinkedIn inbound systems for <strong>B2B consultants, agencies, coaches & SaaS companies</strong> that generate <strong>10–40+ qualified meetings per month</strong> — so you never have to cold outreach again.
+  </p>
+  <div class="hero-actions">
+    <a href="https://cal.com/jeddtalbot/strategy-call-with-jedd-website" class="btn-primary">Book a Strategy Call</a>
+    <a href="#pricing" class="btn-ghost">
+      See Packages
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num" data-target="40" data-suffix="+">0</span>
+      <div class="stat-label">Meetings / Month</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="25" data-prefix="$" data-suffix="k+">0</span>
+      <div class="stat-label">Additional Revenue</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="3" data-suffix=" Mo">0</span>
+      <div class="stat-label">Min. Commitment</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem-section" id="how-it-works">
+  <div class="container">
+    <div class="problem-inner">
+      <div class="problem-left reveal">
+        <span class="section-label">The Framework</span>
+        <h2 class="section-title">Most founders start at the <em>wrong end</em></h2>
+        <p class="section-sub" style="margin-bottom: 36px;">The vast majority of people start at copywriting. It's why their content fails to convert. You fix the foundation before touching the words.</p>
+        <div class="problem-framework" id="fw">
+          <div class="fw-step active" data-idx="0">
+            <div class="fw-num">01</div>
+            <div class="fw-text">
+              <h4>Deliverability</h4>
+              <p>Profile optimised to show up and signal authority. Your first impression does the selling before a word is read.</p>
+            </div>
+            <div class="fw-arrow">→</div>
+          </div>
+          <div class="fw-step" data-idx="1">
+            <div class="fw-num">02</div>
+            <div class="fw-text">
+              <h4>Targeting</h4>
+              <p>ICP locked in. Content pillars mapped to exact pain points. You're speaking to one person — not the feed.</p>
+            </div>
+            <div class="fw-arrow">→</div>
+          </div>
+          <div class="fw-step" data-idx="2">
+            <div class="fw-num">03</div>
+            <div class="fw-text">
+              <h4>Offer</h4>
+              <p>Your positioning is sharp. Lead magnets are ICP-specific. The funnel is built to convert before the pitch.</p>
+            </div>
+            <div class="fw-arrow">→</div>
+          </div>
+          <div class="fw-step" data-idx="3">
+            <div class="fw-num">04</div>
+            <div class="fw-text">
+              <h4>Copy</h4>
+              <p>Only now do we write. Hooks, stories, case studies — all built on a solid foundation that makes copy work.</p>
+            </div>
+            <div class="fw-arrow">→</div>
+          </div>
+        </div>
+      </div>
+      <div class="problem-right reveal">
+        <div class="problem-callout">
+          <p>"Fixing copy when your foundation is broken is like painting over damp walls. <strong>It will fail every time.</strong>"</p>
+        </div>
+        <div class="mistake-list">
+          <div class="mistake-item">
+            <div class="mistake-icon">✕</div>
+            <p><strong>Starting with content</strong> before knowing who you're targeting or what they actually want</p>
+          </div>
+          <div class="mistake-item">
+            <div class="mistake-icon">✕</div>
+            <p><strong>Posting without a funnel</strong> — likes don't pay your bills, booked calls do</p>
+          </div>
+          <div class="mistake-item">
+            <div class="mistake-icon">✕</div>
+            <p><strong>Sounding like AI</strong> because there's no voice profile, story bank, or human calibration</p>
+          </div>
+          <div class="mistake-item">
+            <div class="mistake-icon">✕</div>
+            <p><strong>No lead magnet mechanic</strong> — content drives traffic with nowhere to capture it</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section id="results">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <span class="section-label">The Transformation</span>
+      <h2 class="section-title">Before & After EliteAgencyPartner</h2>
+    </div>
+    <div class="ba-grid">
+      <div class="ba-card before reveal">
+        <div class="ba-label">❌ Before</div>
+        <div class="ba-items">
+          <div class="ba-item"><span class="icon">→</span> Posting content with no strategy or ICP</div>
+          <div class="ba-item"><span class="icon">→</span> 47–200 views per post, zero warm leads</div>
+          <div class="ba-item"><span class="icon">→</span> Cold outreach — ignored, ghosted, blocked</div>
+          <div class="ba-item"><span class="icon">→</span> No lead magnets, no pipeline from content</div>
+          <div class="ba-item"><span class="icon">→</span> Monthly revenue plateau with no clear lever to pull</div>
+          <div class="ba-item"><span class="icon">→</span> Wasting hours on content that doesn't convert</div>
+        </div>
+      </div>
+      <div class="ba-card after reveal">
+        <div class="ba-label">✦ After</div>
+        <div class="ba-items">
+          <div class="ba-item"><span class="icon">→</span> Full inbound system — warm leads coming to you</div>
+          <div class="ba-item"><span class="icon">→</span> 20k+ views, engaged ICP commenting & DMing</div>
+          <div class="ba-item"><span class="icon">→</span> 10–40+ qualified meetings booked per month</div>
+          <div class="ba-item"><span class="icon">→</span> Lead magnets driving hundreds of opt-ins monthly</div>
+          <div class="ba-item"><span class="icon">→</span> Additional £5k–£25k revenue added per month</div>
+          <div class="ba-item"><span class="icon">→</span> Content that sounds like you, sells like a closer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="case-studies" style="border-top: 1px solid var(--border);">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <span class="section-label">Case Studies</span>
+      <h2 class="section-title">Real clients. <em>Real results.</em></h2>
+      <p class="section-sub" style="margin: 0 auto;">Don't take our word for it — see exactly what the system produces.</p>
+    </div>
+    <div class="cs-grid">
+
+      <!-- Case Study 1: Prakhar -->
+      <div class="cs-card reveal">
+        <div class="cs-header">
+          <div class="cs-avatar">P</div>
+          <div>
+            <div class="cs-name">Prakhar</div>
+            <div class="cs-role">YouTube Agency Owner</div>
+          </div>
+          <div class="cs-badge">60 Days</div>
+        </div>
+        <div class="cs-metrics">
+          <div class="cs-metric">
+            <span class="cs-metric-num">0→2</span>
+            <span class="cs-metric-label">Clients Closed</span>
+          </div>
+          <div class="cs-metric">
+            <span class="cs-metric-num">10+</span>
+            <span class="cs-metric-label">Booked Calls</span>
+          </div>
+          <div class="cs-metric">
+            <span class="cs-metric-num">60</span>
+            <span class="cs-metric-label">Days</span>
+          </div>
+        </div>
+        <p class="cs-summary">Prakhar came to us with zero clients and no inbound system. We built his LinkedIn funnel from scratch — optimised his profile, launched targeted lead magnets, and established his content pillars. Within 60 days he had 10+ booked calls on the calendar and had converted 2 into paying clients.</p>
+        <a href="https://www.notion.so/Case-Study-Helping-Prakhar-go-from-0-Clients-10-booked-calls-2-clients-in-60-days-35803a45de09808cba0df5d6f10af5d1?source=copy_link" target="_blank" class="cs-link">
+          Read full case study
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+      </div>
+
+      <!-- Case Study 2: Walker -->
+      <div class="cs-card reveal">
+        <div class="cs-header">
+          <div class="cs-avatar">W</div>
+          <div>
+            <div class="cs-name">Walker</div>
+            <div class="cs-role">AI Agency Owner</div>
+          </div>
+          <div class="cs-badge cs-badge-fast">10 Days</div>
+        </div>
+        <div class="cs-metrics">
+          <div class="cs-metric">
+            <span class="cs-metric-num">1</span>
+            <span class="cs-metric-label">New Client</span>
+          </div>
+          <div class="cs-metric">
+            <span class="cs-metric-num">10+</span>
+            <span class="cs-metric-label">Booked Calls</span>
+          </div>
+          <div class="cs-metric">
+            <span class="cs-metric-num">&lt;10</span>
+            <span class="cs-metric-label">Days</span>
+          </div>
+        </div>
+        <p class="cs-summary">Walker had a brand new offer with zero traction — no proof, no pipeline, no content presence. We launched the inbound system and had his first lead magnet live within 24 hours. In under 10 days he had 10+ booked calls and had already closed his first new client from the system.</p>
+        <a href="https://www.notion.so/Case-Study-Helping-Walker-go-from-NEW-offer-10-Booked-calls-1-NEW-Client-in-under-10-days-2de03a45de09805891cdd27f7ad6b740?source=copy_link" target="_blank" class="cs-link">
+          Read full case study
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">What We Build</span>
+      <h2 class="section-title">Every lever that makes <em>inbound work</em></h2>
+      <p class="section-sub">Nothing bolt-on. Everything is built as a connected system designed to compound over time.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">✍</div>
+        <h3>Ghostwritten Content</h3>
+        <p>15–22 authoritative posts per month. Value posts, case studies, contrarian takes, and carousels — written in your voice with zero AI slop.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🧲</div>
+        <h3>Lead Magnets</h3>
+        <p>4–8 ICP-specific lead magnets per month with the full distribution mechanic: post → comment → DM → magnet. Drives thousands of opt-ins.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">👤</div>
+        <h3>Profile Optimisation</h3>
+        <p>Banner, headshot, headline, about section, featured section, and social proof — built to convert profile visits into booked calls.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📆</div>
+        <h3>Content Calendar</h3>
+        <p>Full content calendar tracking every post, result, and iteration. You always know what's live, what's next, and what's working.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🎨</div>
+        <h3>Graphics & Infographics</h3>
+        <p>7+ branded graphics per month — carousels, lead magnet creatives, infographics — with prompts so you can generate more at will.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📊</div>
+        <h3>Performance Reviews</h3>
+        <p>Monthly performance calls with data-driven analysis. What's working, what's not, what we iterate. No vanity metrics — only pipeline signals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing-section">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <span class="section-label">Packages</span>
+      <h2 class="section-title">Two ways to work <em>with us</em></h2>
+      <p class="section-sub" style="margin: 0 auto;">Choose how involved you want to be. Both packages run on the same proven system.</p>
+    </div>
+    <div class="pricing-grid">
+      <!-- DWY -->
+      <div class="pricing-card reveal">
+        <div class="pkg-eyebrow">Entry Package</div>
+        <h3>DWY — Done With You</h3>
+        <p class="pkg-desc">The foundation. We build and run the system together. You stay in the loop, we handle execution.</p>
+        <div class="price-display">
+          <span class="price-currency">£</span>
+          <span class="price-amount">995</span>
+          <span class="price-period">/month</span>
+        </div>
+        <p class="price-quarterly">💰 Pay quarterly and save £850</p>
+        <hr class="pkg-divider">
+        <ul class="pkg-features">
+          <li><span class="check">✦</span><div>DWY/DFY LinkedIn inbound funnel that generates warm leads on demand</div></li>
+          <li><span class="check">✦</span><div><strong>15 authoritative posts/month</strong> — value posts, case studies, carousels</div></li>
+          <li><span class="check">✦</span><div><strong>4 lead magnets/month</strong> — ICP-targeted with full distribution mechanic</div></li>
+          <li><span class="check">✦</span><div>TOF & MOF content to build authority and drive pipeline</div></li>
+          <li><span class="check">✦</span><div>Full profile optimisation (banner, headline, about, featured)</div></li>
+          <li><span class="check">✦</span><div>7 branded graphics + prompts to create more</div></li>
+          <li><span class="check">✦</span><div>Full content calendar with result tracking</div></li>
+          <li><span class="check">✦</span><div>Monthly performance review + dedicated async support</div></li>
+        </ul>
+        <div class="pkg-result">🎯 Expected: additional £5k–£7.5k/month + 10–20 meetings</div>
+        <a href="https://cal.com/jeddtalbot/strategy-call-with-jedd-website" class="btn-pkg btn-pkg-ghost">Apply for DWY →</a>
+      </div>
+      <!-- DFY -->
+      <div class="pricing-card featured reveal">
+        <div class="pkg-eyebrow">Full Package</div>
+        <h3>DFY — Done For You</h3>
+        <p class="pkg-desc">Fully hands-off. We run your entire LinkedIn growth engine so you can focus on closing deals.</p>
+        <div class="price-display">
+          <span class="price-currency">£</span>
+          <span class="price-amount">2,500</span>
+          <span class="price-period">/month</span>
+        </div>
+        <p class="price-quarterly">💰 Pay quarterly and save £2,250</p>
+        <hr class="pkg-divider">
+        <ul class="pkg-features">
+          <li><span class="check">✦</span><div>100% DFY LinkedIn inbound funnel — fully managed</div></li>
+          <li><span class="check">✦</span><div><strong>22 authoritative posts/month</strong> — value, case studies, offer pushes</div></li>
+          <li><span class="check">✦</span><div><strong>8 lead magnets/month</strong> — driving thousands of opt-ins</div></li>
+          <li><span class="check">✦</span><div>TOF, MOF & BOF content — full funnel coverage</div></li>
+          <li><span class="check">✦</span><div>A/B hook testing — iterate on what's converting</div></li>
+          <li><span class="check">✦</span><div>Full profile optimisation + ongoing positioning</div></li>
+          <li><span class="check">✦</span><div>Priority async support + bi-monthly performance calls</div></li>
+          <li><span class="check">✦</span><div><strong>Full email newsletter sequence</strong> — built to capture, trap and retain leads beyond LinkedIn</div></li>
+          <li><span class="check">✦</span><div><strong>7-day nurture sequence</strong> — fully written DM/email flow that warms leads and converts them to booked calls</div></li>
+          <li><span class="check">✦</span><div>Everything in DWY, at full volume and fully managed</div></li>
+        </ul>
+        <div class="pkg-result">🎯 Expected: additional £5k–£25k/month + 15–40 meetings</div>
+        <a href="https://cal.com/jeddtalbot/strategy-call-with-jedd-website" class="btn-pkg btn-pkg-solid">Apply for DFY →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Our Onboarding</span>
+      <h2 class="section-title">From signed to <em>live in days</em></h2>
+      <p class="section-sub">A tight, proven onboarding that gets the system running fast — and built to last.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num-wrap"><div class="step-num">01</div></div>
+        <div class="step-content">
+          <div class="step-tag">Week 0</div>
+          <h3>Discovery & Strategy Call</h3>
+          <p>A focused 45–60 min session. We audit your LinkedIn, understand your ICP, map your highest-converting offer, and pull apart what's worked and what hasn't. You leave with a written summary that shows our competence before day one.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-wrap"><div class="step-num">02</div></div>
+        <div class="step-content">
+          <div class="step-tag">Week 1</div>
+          <h3>Voice & Positioning Brief</h3>
+          <p>We build your voice profile, content pillars, positioning statement, and story bank. Tone don'ts are captured. You sign off before a single post is written. This is the most important document we'll ever create together.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-wrap"><div class="step-num">03</div></div>
+        <div class="step-content">
+          <div class="step-tag">Within 24 Hours ⚡</div>
+          <h3>First Lead Magnet Goes Live</h3>
+          <p>You don't wait weeks to see results. Within 24 hours of onboarding we launch your first ICP-targeted lead magnet. Most clients start seeing results within <strong>10–14 days</strong> — whether that's qualified followers, booked sales calls, or warm conversations landing in their DMs.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-wrap"><div class="step-num">04</div></div>
+        <div class="step-content">
+          <div class="step-tag">Weeks 2–3</div>
+          <h3>Pilot Content Sprint</h3>
+          <p>We write 3–5 posts across multiple formats — hook-driven stories, contrarian takes, tactical lists, case studies. You review, give specific feedback, and we calibrate until you say "this is exactly me." No scale until this is right.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-wrap"><div class="step-num">05</div></div>
+        <div class="step-content">
+          <div class="step-tag">Week 2 (Parallel)</div>
+          <h3>Workflow & System Setup</h3>
+          <p>Content cadence, approval windows, revision policy, async check-in cadence. We set up weekly voice notes from you — short recordings that keep your real voice feeding into the process without recurring calls.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-wrap"><div class="step-num">06</div></div>
+        <div class="step-content">
+          <div class="step-tag">Month 1+</div>
+          <h3>Live, Iterate, Grow</h3>
+          <p>System goes live at full volume. Month one ends with a performance review — we look at profile visits, DMs, booked calls, and top-performing content, then set the iteration plan for month two.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee-section">
+  <div class="container">
+    <div class="guarantee-inner reveal">
+      <span class="guarantee-icon">🛡</span>
+      <h2>Our Commitment to You</h2>
+      <p>We don't take on clients we don't believe we can get results for. Every engagement starts with a strategy call where we're honest about whether we're the right fit. If we say yes, we mean it — and we back it with relentless support and iteration until the system works.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background: var(--dark); border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Common <em>questions</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">How long until I see results?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Fast. We launch your first lead magnet within 24 hours of onboarding, and most clients start seeing tangible results within 10–14 days — qualified followers, warm conversations in their DMs, or booked sales calls. The full system compounds from there, with pipeline impact building strongly through months 2 and 3. That's why we require a 3-month minimum commitment.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What's the difference between DWY and DFY?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">DWY (Done With You) means you're involved in approvals and light collaboration — you still have a hand on the wheel. DFY (Done For You) is fully managed — we handle everything end-to-end at higher volume. Both run on the same core system, the DFY package just does more, faster.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Will the content actually sound like me?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes — that's the whole point. We build a detailed voice profile before writing a single word: tone descriptors, story bank, phrases you'd never say, content you admire. We also run a calibration sprint before going live, and use weekly async voice notes from you to keep your real voice feeding the process.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do I need a big following to start?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">No. We've built inbound systems from scratch across multiple niches. The system doesn't depend on existing follower count — it depends on ICP targeting, sharp positioning, and consistent content. Followers grow as a byproduct of inbound working.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Who do you work with?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">We work exclusively with B2B consultants, agencies, coaches, and SaaS companies. These are the niches where our inbound system has the most proven leverage — high-ticket offers, longer sales cycles, and decision-makers who are actively on LinkedIn.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How much of my time does this require?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Minimal. Typically a short weekly voice note (5–10 mins) sharing wins, thoughts, and news, plus content approval turnarounds. The DFY package is designed to be almost entirely hands-off — you close the meetings, we fill your calendar.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="apply" class="cta-section">
+  <h2>Ready to build your<br><em>LinkedIn inbound machine?</em></h2>
+  <p>Book a free strategy call. We'll audit your current presence, map out your inbound system, and tell you exactly what it would take to hit your targets.</p>
+  <a href="https://cal.com/jeddtalbot/strategy-call-with-jedd-website" class="btn-primary">Book Your Strategy Call →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Elite<span>Agency</span>Partner</div>
+  <div style="display:flex; flex-direction:column; gap:6px; text-align:right;">
+    <p style="font-size:12px; color: var(--muted);">© 2026 EliteAgencyPartner. All rights reserved.</p>
+    <p style="font-size:12px; color: var(--muted);">LinkedIn Content Agency for B2B Founders</p>
+  </div>
+</footer>
+
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <span>Turn LinkedIn into your best sales channel</span>
+  <a href="https://cal.com/jeddtalbot/strategy-call-with-jedd-website">Book a Call</a>
+</div>
+
+<script>
+  // HAMBURGER MENU
+  const hamburger = document.getElementById('hamburger');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+  function toggleDrawer() {
+    hamburger.classList.toggle('open');
+    mobileDrawer.classList.toggle('open');
+    document.body.style.overflow = mobileDrawer.classList.contains('open') ? 'hidden' : '';
+  }
+  function closeDrawer() {
+    hamburger.classList.remove('open');
+    mobileDrawer.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  hamburger.addEventListener('click', toggleDrawer);
+  drawerBackdrop.addEventListener('click', closeDrawer);
+  document.querySelectorAll('.drawer-link, .drawer-cta').forEach(link => {
+    link.addEventListener('click', closeDrawer);
+  });
+
+  // PROGRESS BAR
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const progress = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+    document.getElementById('progress-bar').style.width = progress + '%';
+  });
+
+  // TYPEWRITER
+  const phrases = ['Lead Machine', 'Client Magnet', 'Revenue Engine', 'Inbound Funnel', 'Booking Machine'];
+  let pi = 0, ci = 0, del = false;
+  const tw = document.getElementById('typewriter');
+  function type() {
+    const word = phrases[pi];
+    if (!del) {
+      tw.textContent = word.slice(0, ++ci);
+      if (ci === word.length) { del = true; setTimeout(type, 1800); return; }
+    } else {
+      tw.textContent = word.slice(0, --ci);
+      if (ci === 0) { del = false; pi = (pi + 1) % phrases.length; setTimeout(type, 300); return; }
+    }
+    setTimeout(type, del ? 50 : 80);
+  }
+  type();
+
+  // STAT COUNTERS
+  function animateCounters() {
+    document.querySelectorAll('[data-target]').forEach(el => {
+      const target = +el.dataset.target;
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      let start = 0;
+      const step = target / 60;
+      const timer = setInterval(() => {
+        start = Math.min(start + step, target);
+        el.textContent = prefix + Math.floor(start) + suffix;
+        if (start >= target) clearInterval(timer);
+      }, 25);
+    });
+  }
+  const heroObserver = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { animateCounters(); heroObserver.disconnect(); }
+  }, { threshold: 0.5 });
+  document.querySelector('.hero-stats') && heroObserver.observe(document.querySelector('.hero-stats'));
+
+  // FRAMEWORK CYCLE
+  const steps = document.querySelectorAll('.fw-step');
+  let activeIdx = 0;
+  setInterval(() => {
+    steps.forEach(s => s.classList.remove('active'));
+    activeIdx = (activeIdx + 1) % steps.length;
+    steps[activeIdx].classList.add('active');
+  }, 2200);
+
+  // SCROLL REVEAL
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // PROCESS STEPS REVEAL
+  const processObserver = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), 120 * Array.from(document.querySelectorAll('.process-step')).indexOf(e.target));
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.process-step').forEach(el => processObserver.observe(el));
+
+  // FAQ
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // STICKY BAR
+  const stickyBar = document.getElementById('stickyBar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) stickyBar.classList.add('show');
+    else stickyBar.classList.remove('show');
+    const apply = document.getElementById('apply');
+    if (apply) {
+      const r = apply.getBoundingClientRect();
+      if (r.top < window.innerHeight) stickyBar.classList.remove('show');
+    }
+  });
+</script>
+</body>
+</html>
